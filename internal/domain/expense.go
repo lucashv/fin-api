@@ -35,8 +35,8 @@ type ExpenseRepository interface {
 type ExpenseService interface {
 	GetAllExpenses() ([]Expense, error)
 	GetExpenseById(id string) (*Expense, error)
-	CreateExpense(expense *Expense) error
-	UpdateExpense(expense *Expense) error
+	CreateExpense(expense *Expense) (*Expense, error)
+	UpdateExpense(expense *Expense) (*Expense, error)
 	DeleteExpense(id string) error
 }
 

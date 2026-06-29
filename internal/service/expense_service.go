@@ -27,22 +27,29 @@ func (s *ExpenseServiceImpl) GetExpenseById(id string) (*domain.Expense, error) 
 	return s.repo.GetById(id)
 }
 
-func (s *ExpenseServiceImpl) CreateExpense(expense *domain.Expense) error {
+func (s *ExpenseServiceImpl) CreateExpense(expense *domain.Expense) (*domain.Expense, error) {
 	if strings.TrimSpace(expense.Name) == "" {
-		return domain.ErrInvalidInput
+		return nil, domain.ErrInvalidInput
 	}
 
 	expense.Status = domain.StatusPending
-
-	return s.repo.Create(expense)
-}
-
-func (s *ExpenseServiceImpl) UpdateExpense(expense *domain.Expense) error {
-	if strings.TrimSpace(expense.Name) == "" {
-		return domain.ErrInvalidInput
+	if err := s.repo.Create(expense); err != nil {
+		return nil, err
 	}
 
-	return s.repo.Update(expense)
+	return expense, nil
+}
+
+func (s *ExpenseServiceImpl) UpdateExpense(expense *domain.Expense) (*domain.Expense, error) {
+	if strings.TrimSpace(expense.Name) == "" {
+		return nil, domain.ErrInvalidInput
+	}
+
+	if err := s.repo.Update(expense); err != nil {
+		return nil, err
+	}
+
+	return expense, nil
 }
 
 func (s *ExpenseServiceImpl) DeleteExpense(id string) error {
